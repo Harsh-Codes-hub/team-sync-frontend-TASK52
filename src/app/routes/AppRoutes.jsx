@@ -4,35 +4,59 @@ import Login from "../../features/auth/ui/pages/Login";
 import Register from "../../features/auth/ui/pages/Register";
 import Home from "../../features/dashboard/ui/pages/Home";
 import DashboardLayout from "../layouts/DashboardLayout";
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { currentLoggedEmployee } from "../../features/auth/states/auth/authAction";
+import ProtectedRoute from "../ProtectedRoutes/ProtectedRoute";
+import PublicRoute from "../ProtectedRoutes/PublicRoute";
 
 const AppRoutes = () => {
+  let dispatch = useDispatch();
+  useEffect(() => {
+    (() => {
+      dispatch(currentLoggedEmployee);
+    })();
+  }, []);
+
   let router = createBrowserRouter([
     {
       path: "/",
-      element: <AuthLayout />,
+      element: <PublicRoute />,
       children: [
         {
           path: "",
-          element: <Login />,
-        },
-        {
-          path: "register",
-          element: <Register />,
+          element: <AuthLayout />,
+          children: [
+            {
+              path: "",
+              element: <Login />,
+            },
+            {
+              path: "register",
+              element: <Register />,
+            },
+          ],
         },
       ],
     },
     {
       path: "/home",
-      element: <DashboardLayout />,
+      element: <ProtectedRoute />,
       children: [
         {
           path: "",
-          element: <Home />,
-        }
-      ]
+          element: <DashboardLayout />,
+          children: [
+            {
+              path: "",
+              element: <Home />,
+            },
+          ],
+        },
+      ],
     },
   ]);
-  return <RouterProvider router={router}/>;
+  return <RouterProvider router={router} />;
 };
 
 export default AppRoutes;
