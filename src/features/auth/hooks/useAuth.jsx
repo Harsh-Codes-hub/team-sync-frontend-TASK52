@@ -1,24 +1,25 @@
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router";
-import { loginEmployee } from "../states/auth/authAction"
 import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router";
+import { loginEmployee } from "../states/auth/authAction";
 
 export let useAuth = () => {
-  let navigate = useNavigate()
   let dispatch = useDispatch();
+  let navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
-    formState: {errors},
+    formState: { errors },
   } = useForm();
 
   const onRegisterSubmit = (data) => {
-    dispatch(loginEmployee(data));
-  }
+    console.log(data);
+  };
 
   const onLoginSubmit = (data) => {
-    console.log(data);
-  }
+    dispatch(loginEmployee(data));
+  };
 
   return {
     register,
@@ -26,6 +27,6 @@ export let useAuth = () => {
     errors,
     onRegisterSubmit,
     onLoginSubmit,
-    navigate
-  }
-}
+    navigate,
+  };
+};

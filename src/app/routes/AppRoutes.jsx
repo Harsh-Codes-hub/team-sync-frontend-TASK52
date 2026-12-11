@@ -1,20 +1,25 @@
+import { useEffect } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router";
 import AuthLayout from "../layouts/AuthLayout";
 import Login from "../../features/auth/ui/pages/Login";
 import Register from "../../features/auth/ui/pages/Register";
-import Home from "../../features/dashboard/ui/pages/Home";
 import DashboardLayout from "../layouts/DashboardLayout";
-import { useEffect } from "react";
+// import Home from "../../features/dashboard/ui/pages/Home";
 import { useDispatch } from "react-redux";
-import { currentLoggedEmployee } from "../../features/auth/states/auth/authAction";
-import ProtectedRoute from "../ProtectedRoutes/ProtectedRoute";
-import PublicRoute from "../ProtectedRoutes/PublicRoute";
+import { currentLoggedEmployee } from "../../features/auth/state/auth/authAction";
+import PublicRoute from "../protectedRoutes/PublicRoute";
+import ProtectedRoute from "../protectedRoutes/ProtectedRoute";
+import { commonRoutes } from "./commonRoutes";
+import RoleBaseRoute from "../protectedRoutes/RoleBaseRoute";
+import { adminRoutes } from "./adminRoutes";
+import { employeeRoutes } from "./employeeRoutes";
 
 const AppRoutes = () => {
   let dispatch = useDispatch();
+
   useEffect(() => {
     (() => {
-      dispatch(currentLoggedEmployee);
+      dispatch(currentLoggedEmployee());
     })();
   }, []);
 
@@ -39,6 +44,7 @@ const AppRoutes = () => {
         },
       ],
     },
+
     {
       path: "/home",
       element: <ProtectedRoute />,
@@ -47,15 +53,21 @@ const AppRoutes = () => {
           path: "",
           element: <DashboardLayout />,
           children: [
+            ...commonRoutes,
             {
-              path: "",
-              element: <Home />,
+              element: <RoleBaseRoute allowedRoles={"admin"} />,
+              children: adminRoutes,
+            },
+            {
+              element: <RoleBaseRoute allowedRoles={"employee"} />,
+              children: employeeRoutes,
             },
           ],
         },
       ],
     },
   ]);
+
   return <RouterProvider router={router} />;
 };
 
