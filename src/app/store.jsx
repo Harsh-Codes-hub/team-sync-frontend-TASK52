@@ -1,6 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "../features/auth/states/auth/authSlice";
-import themeReducer from "../shared/state/themeSlice";
+import themeReducer from "../shared/states/themeSlice";
 
 export let store = configureStore({
   reducer: {

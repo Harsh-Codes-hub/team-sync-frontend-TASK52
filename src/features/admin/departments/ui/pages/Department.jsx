@@ -10,13 +10,13 @@ import {
   X,
   RotateCcw,
 } from "lucide-react";
-import { useEmployee } from "../../../employees/hooks/useEmployees";
-import { createDepartmentApi } from "../../api/departmentApi";
+import { useEmployees } from "../../../employees/hooks/useEmployees";
+import { createDepartmentApi } from "../../apis/departmentApi";
 import { useNavigate } from "react-router";
 
 const DepartmentPage = () => {
   let navigate = useNavigate();
-  let { data, isPending } = useEmployee();
+  let { data, isPending } = useEmployees();
 
   const [formData, setFormData] = useState({
     name: "",

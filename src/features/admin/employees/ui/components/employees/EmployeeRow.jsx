@@ -1,4 +1,4 @@
-import { updateEmployee } from "../../../api/employeeApis";
+import { updateEmployee } from "../../../apis/employeeApis";
 import EmployeeActions from "./EmployeeActions";
 import StatusBadge from "./StatusBadge";
 

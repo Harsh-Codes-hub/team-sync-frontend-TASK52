@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { AxiosInstance } from "../../../../config/AxiosInstance";
+import { AxiosInstance } from "../../../../config/AxiosInstance"
 
 export let loginEmployee = createAsyncThunk(
   "auth/login",

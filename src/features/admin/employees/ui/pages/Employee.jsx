@@ -1,4 +1,4 @@
-import { useEmployee } from "../../hooks/useEmployees";
+import { useEmployees } from "../../hooks/useEmployees";
 import EmployeeHeader from "../components/employees/EmployeeHeader";
 import EmployeeStats from "../components/employees/EmployeeStats";
 import SearchFilterBar from "../components/employees/SearchFilterBar";
@@ -14,7 +14,7 @@ const Employee = () => {
     isFetching,
     filters,
     handleSearchFilters,
-  } = useEmployee();
+  } = useEmployees();
   console.log("filters", filters);
 
   if (isPending) return <h1>Loading..</h1>;

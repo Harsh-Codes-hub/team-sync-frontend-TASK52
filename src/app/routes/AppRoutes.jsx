@@ -6,7 +6,7 @@ import Register from "../../features/auth/ui/pages/Register";
 import DashboardLayout from "../layouts/DashboardLayout";
 // import Home from "../../features/dashboard/ui/pages/Home";
 import { useDispatch } from "react-redux";
-import { currentLoggedEmployee } from "../../features/auth/state/auth/authAction";
+import { currentLoggedEmployee } from "../../features/auth/states/auth/authAction";
 import PublicRoute from "../protectedRoutes/PublicRoute";
 import ProtectedRoute from "../protectedRoutes/ProtectedRoute";
 import { commonRoutes } from "./commonRoutes";

@@ -1,9 +1,15 @@
+// import { useDispatch } from "react-redux";
+// import { toggleTheme } from "../../../../shared/state/themeSlice";
+
 const Home = () => {
+  
+
   return (
     <div>
-      <h1>This is home page</h1>
+      <h1>This is my dashboard home page</h1>
+      
     </div>
-  )
-}
+  );
+};
 
-export default Home
+export default Home;

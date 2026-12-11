@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getAllEmployees } from "../apis/employeeApis";
 
-export let useEmployee = () => {
+export let useEmployees = () => {
   const [page, setPage] = useState(1);
   const [filters, setFilters] = useState({
     search: "",

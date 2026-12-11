@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getAllDepartmentsApi } from "../api/departmentApi";
+import { getAllDepartmentsApi } from "../apis/departmentApi";
 import { useNavigate } from "react-router";
 
 export const useDepartment = () => {
